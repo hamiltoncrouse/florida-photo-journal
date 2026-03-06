@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: florida-photo-journal
+    runtime: node
+    plan: free
+    buildCommand: npm install && npx prisma generate && npx prisma db push --accept-data-loss && node prisma/seed.js && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+      - key: NODE_VERSION
+        value: 20
