@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
   try {
+    const params = await props.params;
     const { text, author } = await req.json();
     const comment = await prisma.comment.create({
       data: {
